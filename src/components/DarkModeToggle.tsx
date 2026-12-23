@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Sun, Moon, Monitor } from 'lucide-react';
 
 type ThemeMode = 'light' | 'dark' | 'system';
@@ -24,7 +24,9 @@ const DarkModeToggle = () => {
     const handleSystemChange = (e: MediaQueryListEvent) => {
       setSystemPrefersDark(e.matches);
       // If in system mode, apply the change
-      const currentMode = localStorage.getItem('digiup-theme-mode') as ThemeMode;
+      const currentMode = localStorage.getItem(
+        'digiup-theme-mode',
+      ) as ThemeMode;
       if (!currentMode || currentMode === 'system') {
         applyTheme('system', e.matches);
       }
@@ -35,8 +37,9 @@ const DarkModeToggle = () => {
   }, []);
 
   const applyTheme = (themeMode: ThemeMode, systemDark: boolean) => {
-    const shouldBeDark = themeMode === 'dark' || (themeMode === 'system' && systemDark);
-    
+    const shouldBeDark =
+      themeMode === 'dark' || (themeMode === 'system' && systemDark);
+
     if (shouldBeDark) {
       document.documentElement.classList.add('dark');
     } else {
@@ -48,61 +51,23 @@ const DarkModeToggle = () => {
     const modes: ThemeMode[] = ['light', 'dark', 'system'];
     const currentIndex = modes.indexOf(mode);
     const nextMode = modes[(currentIndex + 1) % modes.length];
-    
+
     setMode(nextMode);
     localStorage.setItem('digiup-theme-mode', nextMode);
     applyTheme(nextMode, systemPrefersDark);
   };
 
-  const getCurrentIcon = () => {
-    switch (mode) {
-      case 'light':
-        return <Sun size={16} className="text-yellow-500" />;
-      case 'dark':
-        return <Moon size={16} className="text-blue-400" />;
-      case 'system':
-        return <Monitor size={16} className="text-gray-500 dark:text-gray-400" />;
-    }
-  };
-
-  const getLabel = () => {
-    switch (mode) {
-      case 'light':
-        return 'Jasny';
-      case 'dark':
-        return 'Ciemny';
-      case 'system':
-        return 'System';
-    }
-  };
-
-  const getNextLabel = () => {
-    switch (mode) {
-      case 'light':
-        return 'Przełącz na ciemny';
-      case 'dark':
-        return 'Przełącz na systemowy';
-      case 'system':
-        return 'Przełącz na jasny';
-    }
-  };
-
+  const Icon = mode === 'system' ? Monitor : mode === 'dark' ? Moon : Sun;
+  const label = { system: 'jasny', light: 'ciemny', dark: 'systemowy' }[mode];
   return (
     <button
       onClick={cycleMode}
-      key={`theme-${mode}`}
-      className="flex items-center space-x-2 px-3 py-2 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-offset-1 dark:focus:ring-offset-gray-800"
-      aria-label={getNextLabel()}
-      title={getNextLabel()}
+      className="p-2"
+      aria-label={'Przełącz na tryb ' + label}
+      title={'Przełącz na tryb ' + label}
     >
-      <div className="flex items-center justify-center w-5 h-5">
-        {getCurrentIcon()}
-      </div>
-      <span key={`label-${mode}`} className="text-sm font-medium text-gray-700 dark:text-gray-300">
-        {getLabel()}
-      </span>
+      <Icon size={19} />
     </button>
   );
 };
-
 export default DarkModeToggle;

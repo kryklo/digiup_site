@@ -20,11 +20,10 @@ const Footer = () => {
             <p className="text-gray-400 max-w-md leading-relaxed mb-4">
             </p>
             <p className="font-body text-gray-400 dark:text-gray-300 max-w-md leading-relaxed mb-4">
-              DigiUp IT Consulting & Solutions specjalizuje się w automatyzacji procesów biznesowych, 
-              integracjach systemów i rozwiązaniach szytych na miarę.
+              Aplikacje dla produkcji, integracje ERP i automatyzacja z pomocą AI.
             </p>
             <div className="flex space-x-4">
-              <a href="https://www.linkedin.com/in/krystian-kłopocki" target="_blank" rel="noopener noreferrer" className="text-gray-400 dark:text-gray-300 hover:text-cyan-400 transition-colors duration-200">
+              <a aria-label="LinkedIn" href="https://www.linkedin.com/in/krystian-kłopocki" target="_blank" rel="noopener noreferrer" className="text-gray-400 dark:text-gray-300 hover:text-cyan-400 transition-colors duration-200">
                 <Linkedin size={20} />
               </a>
             </div>
@@ -36,7 +35,7 @@ const Footer = () => {
             <ul className="space-y-2">
               {[
                 { label: 'Usługi', id: 'services' },
-                { label: 'Proces', id: 'process' },
+                { label: 'Współpraca', id: 'process' },
                 { label: 'O mnie', id: 'about' },
                 { label: 'Realizacje', id: 'cases' }
               ].map((item) => (

@@ -5,7 +5,11 @@ import emailjs from '@emailjs/browser';
 // Declare Quill as global
 declare global {
   interface Window {
-    Quill: any;
+    Quill: new (element: HTMLElement, options: object) => {
+      on(event: string, handler: () => void): void;
+      root: HTMLElement;
+      setContents(content: unknown[]): void;
+    };
   }
 }
 
@@ -19,7 +23,7 @@ const Contact = () => {
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [showSuccessPopup, setShowSuccessPopup] = useState(false);
   const [isQuillLoaded, setIsQuillLoaded] = useState(false);
-  const quillRef = useRef<any>(null);
+  const quillRef = useRef<InstanceType<Window['Quill']> | null>(null);
   const editorRef = useRef<HTMLDivElement>(null);
 
   // Load Quill.js dynamically
@@ -55,9 +59,12 @@ const Contact = () => {
         }
       });
 
+      quillRef.current.root.id = 'message';
+      quillRef.current.root.setAttribute('aria-label', 'Wiadomość');
       // Handle content changes
       quillRef.current.on('text-change', () => {
-        const html = quillRef.current.root.innerHTML;
+        const root = quillRef.current?.root;
+        const html = root && (root.textContent?.trim() || root.querySelector('img')) ? root.innerHTML : '';
         setFormData(prev => ({ ...prev, message: html }));
       });
     }
@@ -177,16 +184,6 @@ const Contact = () => {
         </div>
       )}
 
-      {/* Background Dots */}
-      <div className="absolute top-20 left-10 w-3 h-3 bg-cyan-300 dark:bg-cyan-400 rounded-full animate-float animate-pulse-grow"></div>
-      <div className="absolute bottom-32 right-16 w-2 h-2 bg-blue-300 dark:bg-blue-400 rounded-full animate-float-delayed animate-pulse-grow-delayed"></div>
-      <div className="absolute top-1/2 left-1/4 w-4 h-4 bg-purple-200 dark:bg-purple-300 rounded-full animate-float-slow animate-pulse-grow-slow"></div>
-      
-      {/* Additional dots */}
-      <div className="absolute top-1/4 right-1/3 w-2 h-2 bg-cyan-200 dark:bg-cyan-300 rounded-full animate-float-delayed animate-pulse-grow-delayed"></div>
-      <div className="absolute bottom-1/4 left-1/3 w-3 h-3 bg-blue-200 dark:bg-blue-300 rounded-full animate-float-slow animate-pulse-grow-slow"></div>
-      <div className="absolute top-3/4 right-20 w-2 h-2 bg-purple-100 dark:bg-purple-200 rounded-full animate-float animate-pulse-grow"></div>
-      
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12 px-2 sm:px-0">
           <h2 className="text-3xl lg:text-4xl font-heading font-bold text-gray-800 dark:text-white mb-4">

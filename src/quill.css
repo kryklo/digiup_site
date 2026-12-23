@@ -1,0 +1,96 @@
+/* Quill.js Editor Customization */
+.quill-wrapper .ql-toolbar {
+  border-top: 1px solid #e5e7eb !important;
+  border-left: 1px solid #e5e7eb !important;
+  border-right: 1px solid #e5e7eb !important;
+  border-bottom: none !important;
+  border-radius: 8px 8px 0 0 !important;
+  background: #f9fafb !important;
+}
+
+.dark .quill-wrapper .ql-toolbar {
+  border-color: #4b5563 !important;
+  background: #374151 !important;
+  color: #f3f4f6 !important;
+}
+
+.quill-wrapper .ql-container {
+  border-bottom: 1px solid #e5e7eb !important;
+  border-left: 1px solid #e5e7eb !important;
+  border-right: 1px solid #e5e7eb !important;
+  border-top: none !important;
+  border-radius: 0 0 8px 8px !important;
+  font-family: 'Manrope', sans-serif !important;
+}
+
+.dark .quill-wrapper .ql-container {
+  border-color: #4b5563 !important;
+  background: #374151 !important;
+}
+
+.quill-wrapper .ql-editor {
+  font-family: 'Manrope', sans-serif !important;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  min-height: 150px !important;
+  color: #111827 !important;
+}
+
+.dark .quill-wrapper .ql-editor {
+  color: #f3f4f6 !important;
+}
+
+.quill-wrapper .ql-editor.ql-blank::before {
+  font-family: 'Manrope', sans-serif !important;
+  font-style: normal !important;
+  color: #9ca3af !important;
+}
+
+.dark .quill-wrapper .ql-editor.ql-blank::before {
+  color: #6b7280 !important;
+}
+
+.quill-wrapper .ql-editor:focus {
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1) !important;
+}
+
+.quill-wrapper .ql-toolbar .ql-formats {
+  margin-right: 15px;
+}
+
+.quill-wrapper .ql-toolbar button:hover {
+  color: #06b6d4 !important;
+}
+
+.quill-wrapper .ql-toolbar button.ql-active {
+  color: #06b6d4 !important;
+}
+
+.dark .quill-wrapper .ql-toolbar button {
+  color: #d1d5db !important;
+}
+
+.dark .quill-wrapper .ql-toolbar button:hover {
+  color: #22d3ee !important;
+}
+
+.dark .quill-wrapper .ql-toolbar button.ql-active {
+  color: #22d3ee !important;
+}
+
+.dark .quill-wrapper .ql-toolbar .ql-stroke {
+  stroke: #d1d5db !important;
+}
+
+.dark .quill-wrapper .ql-toolbar .ql-fill {
+  fill: #d1d5db !important;
+}
+
+.dark .quill-wrapper .ql-toolbar button:hover .ql-stroke {
+  stroke: #22d3ee !important;
+}
+
+.dark .quill-wrapper .ql-toolbar button:hover .ql-fill {
+  fill: #22d3ee !important;
+}
