@@ -18,8 +18,8 @@ const offer = [
   },
   {
     icon: Workflow,
-    title: 'Integracje systemów',
-    text: 'Łączę ERP, WMS i MES przez API i EDI. Dodaję walidację danych i powiadomienia o błędach.',
+    title: 'Integracje ERP i KSeF',
+    text: 'Łączę ERP z systemami magazynowymi (WMS) i produkcyjnymi (MES). W ramach integracji z KSeF automatyzuję wysyłanie i odbieranie faktur oraz powiadomienia o błędach.',
   },
   {
     icon: Code2,

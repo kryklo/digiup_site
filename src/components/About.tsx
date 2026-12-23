@@ -10,8 +10,8 @@ export default function About() {
         <div className="tag">O mnie</div>
         <h2>Krystian Kłopocki</h2>
         <p>
-          Prowadzę DigiUp IT Consulting & Solutions. Od ponad 15 lat pracuję z
-          systemami ERP, produkcją przepływową i wymianą danych przez EDI.
+          Prowadzę DigiUp IT Consulting & Solutions. Od ponad 15 lat pracuję
+          z systemami ERP i wspieram firmy w automatyzacji procesów produkcyjnych.
         </p>
         <p>
           Pracę zaczynam od rozmowy z ludźmi, którzy na co dzień obsługują
