@@ -270,15 +270,11 @@ h3 {
 .project {
   padding: 56px 0;
 }
-.project:nth-of-type(2) .panel {
+.project:nth-of-type(2) .preview {
   grid-row: 1;
   grid-column: 1;
 }
-.project .hint {
-  font-size: 14px;
-  margin-top: 18px;
-  color: var(--accent);
-}
+
 .more {
   grid-template-columns: 1fr 1fr;
   gap: 8%;
@@ -733,5 +729,108 @@ footer {
   }
   .hero .btn {
     padding: 12px 9px;
+  }
+}
+
+.preview {
+  min-width: 0;
+}
+.screen {
+  position: relative;
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: zoom-in;
+  box-shadow: 0 12px 32px #0002;
+}
+.screen img {
+  width: 100%;
+  height: auto;
+}
+.screen span {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  padding: 10px;
+  border-radius: 6px;
+  background: #0c1416ee;
+  color: var(--mint);
+}
+.screen:hover span {
+  background: var(--mint);
+  color: #071414;
+}
+.previewBar,
+.previewBar button,
+.viewerBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.previewBar {
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--muted);
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.previewBar button {
+  font-weight: 700;
+  color: var(--accent);
+  padding-block: 6px;
+}
+.previewBar button:hover {
+  text-decoration: underline;
+}
+body:has(.preview dialog[open]) {
+  overflow: hidden;
+}
+.preview dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  max-width: 96vw;
+  max-height: 96dvh;
+  background: #101719;
+  color: white;
+  border: 1px solid #3c4749;
+  border-radius: 10px;
+}
+.preview dialog::backdrop {
+  background: #020607db;
+  backdrop-filter: blur(6px);
+}
+.viewerBar {
+  padding: 6px 12px 6px 18px;
+  font-size: 14px;
+}
+.viewerBar strong {
+  margin-right: auto;
+}
+.viewerBar button {
+  padding: 9px;
+  color: var(--mint);
+}
+.viewport {
+  max-height: calc(96dvh - 60px);
+  overflow: auto;
+}
+.viewport img {
+  cursor: zoom-in;
+  max-width: min(95vw, calc((96dvh - 60px) * 1.6));
+  margin: auto;
+}
+.viewport img.original {
+  cursor: zoom-out;
+  max-width: none;
+}
+@media (max-width: 760px) {
+  .preview {
+    margin-top: 24px;
+  }
+  .previewBar {
+    font-size: 12px;
   }
 }
