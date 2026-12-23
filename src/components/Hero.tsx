@@ -1,3 +1,4 @@
+import Station from './Station';
 import { ArrowUpRight, ArrowDown } from 'lucide-react';
 
 export default function Hero() {
@@ -24,6 +25,7 @@ export default function Hero() {
             </a>
           </div>
         </div>
+        <Station />
       </section>
       <div className="metrics">
         <div className="wrap trio">

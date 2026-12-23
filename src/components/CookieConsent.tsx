@@ -25,7 +25,7 @@ export default function CookieConsent() {
         </button>
         <button
           onClick={() => choose('all')}
-          className="rounded-lg bg-teal-300 px-4 py-2 text-black"
+          className="rounded-lg bg-[var(--cyan)] px-4 py-2 text-black"
         >
           Akceptuj wszystkie
         </button>

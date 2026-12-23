@@ -1,3 +1,4 @@
+import Logo from './Logo';
 import { useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import DarkModeToggle from './DarkModeToggle';
@@ -12,13 +13,7 @@ export default function Header() {
     >
       <div className="wrap bar">
         <a href="#home" className="brand" onClick={() => setOpen(false)}>
-          <img src="/WordpressTransparent.png" alt="" className="dark:hidden" />
-          <img
-            src="/WordpressTransparentDarkMode.png"
-            alt=""
-            className="hidden dark:block"
-          />
-          DigiUp
+          <Logo />
         </a>
         <nav id="menu" className={open ? 'opened' : ''}>
           {Object.entries({

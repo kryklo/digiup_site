@@ -18,18 +18,19 @@
 :root {
   --ink: #121c1e;
   --muted: #465457;
-  --accent: #00786f;
+  --accent: #006b85;
   --paper: #f8faf9;
   --line: #cbd6d6;
   --tint: #edf1f0;
-  --mint: #47ebd4;
+  --cyan: #14effd;
+  --blue: #15a3c8;
   scroll-padding-top: 80px;
   scroll-behavior: smooth;
 }
 .dark {
   --ink: #f4f7f7;
   --muted: #abb6bb;
-  --accent: var(--mint);
+  --accent: var(--cyan);
   --paper: #0c1012;
   --line: #293033;
   --tint: #12181b;
@@ -76,13 +77,84 @@ nav,
   gap: 22px;
 }
 .brand {
-  font-size: 30px;
-  font-weight: 800;
-  letter-spacing: -1.6px;
-  gap: 9px;
+  flex-shrink: 0;
 }
-.brand img {
-  width: 41px;
+.logotype {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  width: 126px;
+  aspect-ratio: 1647/762;
+}
+.logotype img {
+  position: absolute;
+  width: 135.337%;
+  max-width: none;
+  left: -17.668%;
+  top: -38.32%;
+}
+footer .logotype {
+  width: 181px;
+}
+.logotype svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--cyan);
+  opacity: 0;
+}
+@keyframes powerOn {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  18%,
+  60% {
+    opacity: 1;
+  }
+  60%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .logotype svg {
+    opacity: 1;
+  }
+  .logotype path {
+    stroke-dasharray: 1;
+    animation: powerOn 1.15s ease-out both;
+  }
+  .logotype path:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  .logotype path:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+  .brand:hover path {
+    animation-name: powerHover;
+  }
+}
+@keyframes powerHover {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  18%,
+  60% {
+    opacity: 1;
+  }
+  60%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    opacity: 0;
+  }
 }
 nav {
   margin: auto;
@@ -110,7 +182,7 @@ em,
 .btn {
   justify-content: center;
   line-height: 1.4;
-  background: var(--mint);
+  background: var(--cyan);
   color: #071414;
   border-radius: 6px;
   padding: 17px 24px;
@@ -124,7 +196,7 @@ em,
   padding: 12px 21px;
 }
 .btn:hover {
-  background: #83ffed;
+  background: #8af6ff;
   transform: translateY(-2px);
 }
 .secondary {
@@ -132,18 +204,67 @@ em,
   padding: 13px 0;
 }
 .secondary:hover {
-  color: var(--mint);
+  color: var(--cyan);
 }
 #home {
-  background:
-    linear-gradient(
-      90deg,
-      rgba(4, 8, 10, 0.88),
-      rgba(4, 8, 10, 0.77) 34%,
-      rgba(4, 8, 10, 0.08) 67%
-    ),
-    url(/stanowisko.webp) center right/cover no-repeat;
-  color: #fff;
+  position: relative;
+  background: #05090b;
+  color: white;
+  isolation: isolate;
+}
+.station {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  overflow: hidden;
+}
+.factory {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  width: max(100%, 219.86cqh);
+}
+
+.station:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(4, 8, 10, 0.88),
+    rgba(4, 8, 10, 0.77) 34%,
+    rgba(4, 8, 10, 0.08) 67%
+  );
+  pointer-events: none;
+}
+.motion {
+  position: absolute;
+  z-index: 2;
+  right: 3%;
+  bottom: 5%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  padding: 10px 14px;
+  background: #020b0fd9;
+  border: 1px solid #ffffff50;
+  border-radius: 22px;
+}
+.motion:hover,
+.motion svg {
+  color: var(--cyan);
+}
+.hero {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+.hero > * {
+  pointer-events: auto;
+  width: fit-content;
 }
 .hero {
   padding: clamp(86px, 7.3vw, 134px) 0;
@@ -162,11 +283,11 @@ em,
   content: '';
   height: 2px;
   width: 32px;
-  background: currentColor;
+  background: var(--blue);
 }
 .hero .tag,
 .hero em {
-  color: var(--mint);
+  color: var(--cyan);
 }
 h1,
 h2,
@@ -296,7 +417,7 @@ h3 {
 }
 .panelTop svg,
 .panelBody svg {
-  color: var(--mint);
+  color: var(--cyan);
 }
 .panelTop small {
   margin-left: auto;
@@ -318,7 +439,7 @@ h3 {
     500 clamp(36px, 4vw, 60px)/1.2 Consolas,
     monospace;
   letter-spacing: -0.05em;
-  color: var(--mint);
+  color: var(--cyan);
   display: block;
   text-align: right;
 }
@@ -342,16 +463,16 @@ h3 {
   margin-left: 4px;
 }
 .line button:hover {
-  outline: 1px solid var(--mint);
+  outline: 1px solid var(--cyan);
 }
 .line button[aria-pressed='true'],
 .line > button {
-  background: var(--mint);
+  background: var(--cyan);
   color: #081113;
   font-weight: 700;
 }
 .line input {
-  accent-color: var(--mint);
+  accent-color: var(--cyan);
   margin-right: 8px;
 }
 label.line {
@@ -442,7 +563,7 @@ label.line {
   font-weight: 700;
 }
 #contact button[type='submit']:enabled {
-  background: var(--mint);
+  background: var(--cyan);
   color: #081113;
 }
 .dark #contact .rounded-xl,
@@ -505,10 +626,10 @@ footer {
   .hero {
     padding-block: 66px;
   }
-  #home {
-    background-position:
-      0,
-      80% center;
+  .factory {
+    right: auto;
+    left: 80%;
+    transform: translate(-80%, -50%);
   }
   .actions {
     gap: 24px;
@@ -552,14 +673,8 @@ footer {
   .metrics .trio > div + div {
     padding-left: 7%;
   }
-  #home {
-    background-position:
-      0,
-      86% center;
-    background-size:
-      cover,
-      100% auto;
-    background-color: #030708;
+  .factory {
+    width: 100%;
   }
   .hero {
     padding-block: 48px;
@@ -590,23 +705,30 @@ footer {
     padding: 10px 12px;
     font-size: 13px;
   }
-  .brand {
-    font-size: 24px;
-    gap: 5px;
-  }
-  .brand img {
-    width: 32px;
+  .logotype {
+    width: clamp(86px, 26vw, 104px);
   }
   #home {
     background: #05090b;
   }
-  #home:after {
-    content: '';
-    display: block;
+  .station {
+    position: relative;
     height: min(70vw, 385px);
-    background:
-      linear-gradient(#05090b, transparent 19%),
-      url(/stanowisko.webp) right bottom/auto 96% no-repeat;
+  }
+  .station:after {
+    background: linear-gradient(#05090b, transparent 19%);
+  }
+  .factory {
+    left: auto;
+    top: auto;
+    bottom: 0;
+    right: 0;
+    transform: none;
+    width: 211cqh;
+  }
+  .motion {
+    padding: 7px 12px;
+    font-size: 11px;
   }
   .hero {
     padding: 48px 0 4px;
@@ -755,10 +877,10 @@ footer {
   padding: 10px;
   border-radius: 6px;
   background: #0c1416ee;
-  color: var(--mint);
+  color: var(--cyan);
 }
 .screen:hover span {
-  background: var(--mint);
+  background: var(--cyan);
   color: #071414;
 }
 .previewBar,
@@ -811,7 +933,7 @@ body:has(.preview dialog[open]) {
 }
 .viewerBar button {
   padding: 9px;
-  color: var(--mint);
+  color: var(--cyan);
 }
 .viewport {
   max-height: calc(96dvh - 60px);
@@ -832,5 +954,10 @@ body:has(.preview dialog[open]) {
   }
   .previewBar {
     font-size: 12px;
+  }
+}
+@media (min-width: 761px) and (max-width: 950px) {
+  .factory {
+    mask-image: linear-gradient(transparent, black 10%, black 89%, transparent);
   }
 }

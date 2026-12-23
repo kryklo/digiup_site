@@ -1,3 +1,4 @@
+import Logo from './Logo';
 import React from 'react';
 import { Mail, Phone, Linkedin, X } from 'lucide-react';
 
@@ -12,13 +13,7 @@ const Footer = () => {
           
           {/* Brand */}
           <div className="md:col-span-2">
-            <div className="mb-4">
-              <h3 className="text-xl font-heading font-bold text-white dark:text-gray-100">
-                DigiUp <span className="font-body font-normal">IT C & S</span>
-              </h3>
-            </div>
-            <p className="text-gray-400 max-w-md leading-relaxed mb-4">
-            </p>
+            <a href="#home" className="mb-5 inline-block"><Logo footer /></a>
             <p className="font-body text-gray-400 dark:text-gray-300 max-w-md leading-relaxed mb-4">
               Aplikacje dla produkcji, integracje ERP i automatyzacja z pomocą AI.
             </p>

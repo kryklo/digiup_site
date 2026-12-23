@@ -29,7 +29,7 @@ const ScrollToTop = () => {
       {isVisible && (
         <button
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 z-50 bg-teal-300 hover:bg-teal-200 text-black p-3 rounded-full shadow-lg hover:shadow-xl transform hover:scale-110 transition-all duration-300 "
+          className="fixed bottom-8 right-8 z-50 bg-[var(--cyan)] hover:bg-cyan-200 text-black p-3 rounded-full shadow-lg hover:shadow-xl transform hover:scale-110 transition-all duration-300 "
           aria-label="Wróć na górę"
         >
           <ArrowUp size={24} />
