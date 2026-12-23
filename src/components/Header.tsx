@@ -22,9 +22,9 @@ export default function Header() {
         </a>
         <nav id="menu" className={open ? 'opened' : ''}>
           {Object.entries({
+            cases: 'Realizacje',
             services: 'Oferta',
             ai: 'AI w praktyce',
-            cases: 'Realizacje',
             process: 'Współpraca',
             about: 'O mnie',
           }).map(([id, label]) => (

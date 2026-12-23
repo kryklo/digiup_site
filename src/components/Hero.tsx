@@ -1,59 +1,57 @@
-import {
-  ArrowUpRight,
-  ArrowDown,
-  Briefcase,
-  Timer,
-  TrendingDown,
-} from 'lucide-react';
-import Stack from './Stack';
+import { ArrowUpRight, ArrowDown } from 'lucide-react';
 
 export default function Hero() {
   return (
     <>
       <section id="home">
         <div className="wrap hero">
-          <div className="intro">
-            <div className="tag">
-              <i /> Oprogramowanie tworzone z AI
-            </div>
-            <h1>
-              Aplikacje dla
-              <br />
-              <em>produkcji</em>
-            </h1>
-            <p>
-              Dzięki AI szybciej przechodzę od pomysłu do działającej aplikacji.
-              Łączę wagi, drukarki i systemy ERP, a z operatorami dopracowuję
-              każdy krok obsługi.
-            </p>
-            <div className="actions">
-              <a className="btn" href="#contact">
-                Porozmawiajmy <ArrowUpRight />
-              </a>
-              <a className="btn secondary" href="#cases">
-                Zobacz realizacje <ArrowDown />
-              </a>
-            </div>
+          <div className="tag">DigiUp IT Consulting & Solutions</div>
+          <h1>
+            Oprogramowanie <br />
+            dla <em>produkcji.</em>
+          </h1>
+          <p>
+            Tworzę aplikacje dopasowane do pracy w Twoim zakładzie. Łączę
+            urządzenia na linii z ERP, a dzięki AI szybciej oddaję prototyp w
+            ręce operatorów.
+          </p>
+          <div className="actions">
+            <a className="btn" href="#contact">
+              Omówmy projekt <ArrowUpRight />
+            </a>
+            <a className="secondary" href="#cases">
+              Zobacz realizacje <ArrowDown />
+            </a>
           </div>
-          <Stack />
         </div>
       </section>
       <div className="metrics">
         <div className="wrap trio">
           <div>
-            <Briefcase />
-            <strong>15+</strong>
-            <span>lat doświadczenia w IT</span>
+            <strong>
+              15<em>+</em>
+            </strong>
+            <span>
+              lat doświadczenia <br />w branży IT
+            </span>
           </div>
           <div>
-            <TrendingDown />
-            <strong>80%</strong>
-            <span>mniej pracy ręcznej przy zamówieniach</span>
+            <strong>
+              1–2 <em>tyg.</em>
+            </strong>
+            <span>
+              od pomysłu do <br />
+              pierwszego prototypu
+            </span>
           </div>
           <div>
-            <Timer />
-            <strong>1–2 tyg.</strong>
-            <span>na pierwszy prototyp</span>
+            <strong>
+              80<em>%</em>
+            </strong>
+            <span>
+              mniej pracy ręcznej <br />
+              przy obsłudze zamówień
+            </span>
           </div>
         </div>
       </div>

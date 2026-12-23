@@ -72,7 +72,7 @@ export default function Services() {
     <div className="wrap">
       <section className="space" id="services">
         <div className="tag">Oferta</div>
-        <h2>Co mogę dla Ciebie zrobić?</h2>
+        <h2>Rozwiązania dla Twojego zakładu</h2>
         <div className="cards">
           {offer.map(({ icon: Icon, title, text }) => (
             <article key={title}>
@@ -86,7 +86,7 @@ export default function Services() {
       <section id="ai" className="feature">
         <div>
           <div className="tag">AI w praktyce · Przykłady</div>
-          <h2>Gdzie przyda się AI w Twojej firmie?</h2>
+          <h2>Gdzie warto wykorzystać AI?</h2>
           {examples.map(({ icon: Icon, label }, i) => (
             <button
               key={label}
