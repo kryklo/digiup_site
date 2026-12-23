@@ -11,7 +11,7 @@ export default function About() {
         <h2>Krystian Kłopocki</h2>
         <p>
           Prowadzę DigiUp IT Consulting & Solutions. Od ponad 15 lat pracuję
-          z systemami ERP i wspieram firmy w automatyzacji procesów produkcyjnych.
+          z systemami ERP i pomagam firmom dopasować oprogramowanie do pracy na produkcji.
         </p>
         <p>
           Pracę zaczynam od rozmowy z ludźmi, którzy na co dzień obsługują

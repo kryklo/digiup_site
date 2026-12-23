@@ -233,8 +233,8 @@ em,
   background: linear-gradient(
     90deg,
     rgba(4, 8, 10, 0.88),
-    rgba(4, 8, 10, 0.77) 34%,
-    rgba(4, 8, 10, 0.08) 67%
+    rgba(4, 8, 10, 0.74) 43%,
+    rgba(4, 8, 10, 0.08) 59%
   );
   pointer-events: none;
 }
@@ -267,7 +267,7 @@ em,
   width: fit-content;
 }
 .hero {
-  padding: clamp(86px, 7.3vw, 134px) 0;
+  padding: clamp(50px, 4.5vw, 92px) 0;
 }
 .tag,
 .panelTop small,
@@ -297,7 +297,7 @@ h3 {
   font-weight: 700;
 }
 h1 {
-  font-size: clamp(50px, 5.25vw, 86px);
+  font-size: clamp(43px, 4.9vw, 80px);
   margin: 26px 0;
   letter-spacing: -0.06em;
   line-height: 1.05;
@@ -624,7 +624,7 @@ footer {
     gap: 18px;
   }
   .hero {
-    padding-block: 66px;
+    padding-block: 40px;
   }
   .factory {
     right: auto;

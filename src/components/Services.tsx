@@ -23,8 +23,8 @@ const offer = [
   },
   {
     icon: Code2,
-    title: 'Stanowiska produkcyjne',
-    text: 'Projektuję ekrany dla operatorów, podłączam wagi i drukarki etykiet. Dopasowuję kolejność czynności do pracy na linii.',
+    title: 'Oprogramowanie stanowisk produkcyjnych',
+    text: 'Integruję aplikacje z wagami i drukarkami etykiet. Projektuję ekrany tak, aby prowadziły operatora przez kolejne czynności na linii.',
   },
   {
     icon: BarChart3,

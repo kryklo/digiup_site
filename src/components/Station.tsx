@@ -170,8 +170,8 @@ export default function Station() {
       (28 + ((endX - 28) * i) / 120).toFixed(1) + ',' + plotY((t * i) / 120),
   ).join(' ');
   const label = paused
-    ? 'Uruchom animację ważenia'
-    : 'Wstrzymaj animację ważenia';
+    ? 'Uruchom symulację działania aplikacji'
+    : 'Wstrzymaj symulację działania aplikacji';
   return (
     <div className="station" ref={scene}>
       <svg className="factory" viewBox="0 0 1860 846" aria-hidden="true">
@@ -269,7 +269,7 @@ export default function Station() {
         title={label}
         onClick={() => pause(!paused)}
       >
-        {paused ? <Play size={16} /> : <Pause size={16} />} Symulacja
+        {paused ? <Play size={16} /> : <Pause size={16} />} Symulacja działania aplikacji
       </button>
     </div>
   );

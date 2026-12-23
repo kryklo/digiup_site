@@ -8,13 +8,14 @@ export default function Hero() {
         <div className="wrap hero">
           <div className="tag">DigiUp IT Consulting & Solutions</div>
           <h1>
-            Oprogramowanie <br />
+            Dedykowane <br />
+            oprogramowanie <br />
             dla <em>produkcji.</em>
           </h1>
           <p>
-            Tworzę aplikacje dopasowane do pracy w Twoim zakładzie. Łączę
-            urządzenia na linii z ERP, a dzięki AI szybciej oddaję prototyp w
-            ręce operatorów.
+            Tworzę aplikacje dopasowane do pracy w Twoim zakładzie.
+            Integruję je z urządzeniami, których już używasz, i z systemem ERP.
+            Dzięki AI szybciej przygotowuję i wdrażam rozwiązania.
           </p>
           <div className="actions">
             <a className="btn" href="#contact">
