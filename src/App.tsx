@@ -26,7 +26,7 @@ export default function App() {
       });
     });
     document
-      .querySelectorAll('main article, main h2, .panel, #about img')
+      .querySelectorAll('main article, main h2, #about img')
       .forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);

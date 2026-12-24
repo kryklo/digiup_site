@@ -66,8 +66,6 @@ nav,
 .tag,
 .feature button,
 .feature a,
-.line,
-.panelTop,
 .metrics .trio > div {
   display: flex;
   align-items: center;
@@ -269,9 +267,7 @@ em,
 .hero {
   padding: clamp(50px, 4.5vw, 92px) 0;
 }
-.tag,
-.panelTop small,
-.readout span {
+.tag {
   font:
     500 12px/1.5 Consolas,
     monospace;
@@ -400,83 +396,6 @@ h3 {
   grid-template-columns: 1fr 1fr;
   gap: 8%;
   padding-top: 48px;
-}
-.panel {
-  color: #eaf1f3;
-  background: linear-gradient(125deg, #1b2428, #111719);
-  border: 1px solid #394348;
-  border-radius: 12px;
-  box-shadow: 0 20px 50px #0002;
-  overflow: hidden;
-}
-.panelTop {
-  gap: 12px;
-  padding: 16px 6%;
-  border-bottom: 1px solid #3b474b;
-  font-weight: 800;
-}
-.panelTop svg,
-.panelBody svg {
-  color: var(--cyan);
-}
-.panelTop small {
-  margin-left: auto;
-  color: #bac6c9;
-  font-size: 11px;
-}
-.panelBody {
-  padding: 4% 6%;
-  font-size: 14px;
-}
-.readout {
-  padding: 12px 20px;
-  background: #081113;
-  border: 1px solid #294041;
-  border-radius: 6px;
-}
-.readout strong {
-  font:
-    500 clamp(36px, 4vw, 60px)/1.2 Consolas,
-    monospace;
-  letter-spacing: -0.05em;
-  color: var(--cyan);
-  display: block;
-  text-align: right;
-}
-.readout small {
-  font-size: 0.46em;
-}
-.line {
-  gap: 10px;
-  min-height: 54px;
-}
-.line + .line {
-  border-top: 1px solid #354044;
-}
-.line > *:last-child {
-  margin-left: auto;
-}
-.line button {
-  background: #283439;
-  border-radius: 4px;
-  padding: 8px 12px;
-  margin-left: 4px;
-}
-.line button:hover {
-  outline: 1px solid var(--cyan);
-}
-.line button[aria-pressed='true'],
-.line > button {
-  background: var(--cyan);
-  color: #081113;
-  font-weight: 700;
-}
-.line input {
-  accent-color: var(--cyan);
-  margin-right: 8px;
-}
-label.line {
-  cursor: pointer;
 }
 .cards article {
   display: grid;
@@ -686,12 +605,6 @@ footer {
   .hero .btn {
     padding: 14px;
   }
-  .line button {
-    padding: 8px;
-  }
-  .panelBody {
-    font-size: 13px;
-  }
 }
 @media (max-width: 760px) {
   .wrap {
@@ -805,26 +718,6 @@ footer {
   .feature li {
     font-size: 16px;
   }
-  .panel {
-    margin-top: 24px;
-  }
-  .panelBody {
-    padding: 4%;
-    font-size: 12px;
-  }
-  .panelTop small {
-    font-size: 9px;
-  }
-  .line {
-    gap: 5px;
-    flex-wrap: wrap;
-  }
-  .line button {
-    padding: 8px 6px;
-  }
-  .line svg {
-    width: 16px;
-  }
   .cards article:last-child {
     padding-bottom: 0;
   }
@@ -883,27 +776,15 @@ footer {
   background: var(--cyan);
   color: #071414;
 }
-.previewBar,
-.previewBar button,
 .viewerBar {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 .previewBar {
-  justify-content: space-between;
   font-size: 13px;
   color: var(--muted);
-  flex-wrap: wrap;
   margin-top: 12px;
-}
-.previewBar button {
-  font-weight: 700;
-  color: var(--accent);
-  padding-block: 6px;
-}
-.previewBar button:hover {
-  text-decoration: underline;
 }
 body:has(.preview dialog[open]) {
   overflow: hidden;

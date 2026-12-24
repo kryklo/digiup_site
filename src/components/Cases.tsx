@@ -5,146 +5,26 @@ import {
   ZoomIn,
   ZoomOut,
   X,
-  PlayCircle,
-  Image,
-  Weight,
-  Package,
-  CheckCircle2,
-  RefreshCcw,
 } from 'lucide-react';
 
-function Scale() {
-  const [tare, setTare] = useState(500);
-  return (
-    <div className="panel">
-      <div className="panelTop">
-        <Weight /> DigiWag <small>Demo · Linia 01</small>
-      </div>
-      <div className="panelBody">
-        <div className="readout">
-          <span>Masa netto</span>
-          <strong aria-live="polite">
-            {((12980 - tare) / 1000).toFixed(3).replace('.', ',')}{' '}
-            <small>kg</small>
-          </strong>
-        </div>
-        <div className="line">
-          <span>Brutto</span>
-          <b>12,980 kg</b>
-        </div>
-        <div className="line">
-          <span>Tara</span>
-          <div>
-            {[0, 500, 1000].map((g) => (
-              <button
-                key={g}
-                aria-pressed={tare === g}
-                onClick={() => setTare(g)}
-              >
-                {g} g
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function Packaging() {
-  const [approved, approve] = useState(true);
-  const [film, setFilm] = useState(false);
-  return (
-    <div className="panel">
-      <div className="panelTop">
-        <Package /> PPWR <small>Demo · Indeks 1024</small>
-      </div>
-      <div className="panelBody">
-        <div className="line">
-          <b>Skład opakowania</b>
-          <span>Gramatura</span>
-        </div>
-        <div className="line">
-          Karton <b>320 g</b>
-        </div>
-        <label className="line">
-          <span>
-            <input
-              type="checkbox"
-              checked={film}
-              onChange={() => {
-                setFilm(!film);
-                approve(false);
-              }}
-            />{' '}
-            Folia ochronna
-          </span>
-          <b>{film ? '15 g' : '—'}</b>
-        </label>
-        <div className="line" aria-live="polite">
-          {approved ? (
-            <>
-              <CheckCircle2 /> Zatwierdzono
-            </>
-          ) : (
-            <>
-              <RefreshCcw /> Do weryfikacji{' '}
-              <button onClick={() => approve(true)}>Zatwierdź</button>
-            </>
-          )}
-          <b>{film ? 335 : 320} g</b>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ProjectPreview({
-  name,
-  alt,
-  children,
-}: {
-  name: string;
-  alt: string;
-  children: React.ReactNode;
-}) {
+function ProjectPreview({ name, alt }: { name: string; alt: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [demo, setDemo] = useState(false);
   const [zoom, setZoom] = useState(false);
   const src = '/' + name.toLowerCase() + '-demo.png';
   const open = () => dialog.current?.showModal();
   return (
     <div className="preview">
-      {demo ? (
-        children
-      ) : (
-        <button
-          className="screen"
-          aria-label={'Powiększ zrzut ekranu ' + name}
-          onClick={open}
-        >
-          <img src={src} width="1600" height="1000" loading="lazy" alt={alt} />
-          <span>
-            <Maximize2 size={18} />
-          </span>
-        </button>
-      )}
-      <div className="previewBar">
-        <span>{demo ? 'Symulacja' : 'Zrzut ekranu'} · dane demo</span>
-        <button onClick={() => setDemo(!demo)}>
-          {demo ? (
-            <>
-              <Image size={17} />
-              Pokaż ekran
-            </>
-          ) : (
-            <>
-              <PlayCircle size={17} />
-              Wypróbuj demo
-            </>
-          )}
-        </button>
-      </div>
+      <button
+        className="screen"
+        aria-label={'Powiększ zrzut ekranu ' + name}
+        onClick={open}
+      >
+        <img src={src} width="1600" height="1000" loading="lazy" alt={alt} />
+        <span>
+          <Maximize2 size={18} />
+        </span>
+      </button>
+      <div className="previewBar">Zrzut ekranu · dane przykładowe</div>
       <dialog
         aria-label={'Zrzut ekranu ' + name}
         ref={dialog}
@@ -154,7 +34,7 @@ function ProjectPreview({
         }}
       >
         <div className="viewerBar">
-          <strong>{name} · dane demo</strong>
+          <strong>{name} · dane przykładowe</strong>
           <button
             aria-label={zoom ? 'Dopasuj do okna' : 'Rozmiar oryginalny'}
             onClick={() => setZoom(!zoom)}
@@ -249,7 +129,7 @@ export default function Cases() {
               i zatwierdza ważenie. Gdy coś się nie zgadza, może zareagować
               od razu przy stanowisku.
             </p>
-            <ProjectPreview {...weighing}><Scale /></ProjectPreview>
+            <ProjectPreview {...weighing} />
             <h4>Praca na stanowisku</h4>
             <ul>
               <li>Różne scenariusze ważenia dopasowane do przebiegu produkcji.</li>
@@ -264,7 +144,7 @@ export default function Cases() {
             </ul>
           </Solution>
         </div>
-        <ProjectPreview {...weighing}><Scale /></ProjectPreview>
+        <ProjectPreview {...weighing} />
       </article>
       <article className="project">
         <div>
@@ -281,7 +161,7 @@ export default function Cases() {
               sprawdza, jak wpłynie to na zużycie materiałów. Widzi też,
               których danych brakuje do przygotowania deklaracji.
             </p>
-            <ProjectPreview {...packaging}><Packaging /></ProjectPreview>
+            <ProjectPreview {...packaging} />
             <h4>Opakowania i materiały</h4>
             <ul>
               <li>Połączenie z firmowym systemem ERP.</li>
@@ -297,7 +177,7 @@ export default function Cases() {
             </ul>
           </Solution>
         </div>
-        <ProjectPreview {...packaging}><Packaging /></ProjectPreview>
+        <ProjectPreview {...packaging} />
       </article>
       <div className="more">
         <article>
