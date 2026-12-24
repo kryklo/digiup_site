@@ -391,7 +391,7 @@ h3 {
 .project {
   padding: 56px 0;
 }
-.project:nth-of-type(2) .preview {
+.project:nth-of-type(2) > .preview {
   grid-row: 1;
   grid-column: 1;
 }
@@ -961,3 +961,35 @@ body:has(.preview dialog[open]) {
     mask-image: linear-gradient(transparent, black 10%, black 89%, transparent);
   }
 }
+
+.caseIntro { max-width: 68ch; margin-bottom: 36px; }
+#cases h2 { margin-bottom: 20px; max-width: 24ch; text-wrap: balance; }
+#cases h3 { text-wrap: balance; overflow-wrap: anywhere; }
+.solutionLink { color: var(--accent); margin-top: 20px; padding: 8px 0; gap: 10px; }
+.solutionLink:hover { text-decoration: underline; text-underline-offset: 5px; }
+body:has(.solution[open]) { overflow: hidden; }
+.solution {
+  margin: auto;
+  width: min(94vw, 840px);
+  max-height: 90dvh;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 14px;
+  overscroll-behavior: contain;
+}
+.solution::backdrop { background: #020607cf; backdrop-filter: blur(6px); }
+.solution > div > .viewerBar {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  color: var(--accent);
+  border-bottom: 1px solid var(--line);
+  z-index: 3;
+}
+.solution > div > .viewerBar button { color: inherit; }
+.solutionBody { padding: 0 clamp(18px, 4vw, 44px) 36px; }
+.solutionBody .preview { margin-top: 24px; }
+.solutionBody h4 { font-size: 19px; font-weight: 750; margin: 24px 0 10px; }
+.solutionBody ul { list-style: disc; padding-left: 20px; color: var(--muted); }
+.solutionBody li { padding: 4px 0; }
+.solutionBody li::marker { color: var(--accent); }

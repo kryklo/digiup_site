@@ -1,5 +1,6 @@
 import { useState, useRef } from 'react';
 import {
+  ArrowUpRight,
   Maximize2,
   ZoomIn,
   ZoomOut,
@@ -181,61 +182,143 @@ function ProjectPreview({
   );
 }
 
+function Solution({ title, children }: { title: string; children: React.ReactNode }) {
+  const panel = useRef<HTMLDialogElement>(null);
+  return (
+    <>
+      <button className="secondary solutionLink" aria-haspopup="dialog"
+        onClick={() => {
+          panel.current?.showModal();
+          if (panel.current) panel.current.scrollTop = 0;
+        }}>
+        Poznaj rozwiązanie <ArrowUpRight />
+      </button>
+      <dialog className="solution" ref={panel} aria-label={title}
+        onClick={event => {
+          if (event.target === panel.current) panel.current.close();
+        }}>
+        <div>
+          <div className="viewerBar">
+            <strong>DigiUp / Realizacje</strong>
+            <button aria-label="Zamknij opis" onClick={() => panel.current?.close()}><X /></button>
+          </div>
+          <div className="solutionBody">
+            <h3>{title}</h3>
+            {children}
+          </div>
+        </div>
+      </dialog>
+    </>
+  );
+}
+
+const weighing = {
+  name: 'DigiWag',
+  alt: 'Stanowisko DigiWag z masą netto, tarą i wyborem asortymentu',
+};
+const packaging = {
+  name: 'PPWR',
+  alt: 'Widok PPWR z listą indeksów, odbiorcami i zatwierdzeniem opakowania',
+};
+const wagTitle = 'DigiWag – system obsługi ważeń produkcyjnych';
+const ppwrTitle = 'PPWR – system zarządzania dokumentacją opakowaniową';
+
 export default function Cases() {
   return (
     <section className="wrap space" id="cases">
       <div className="tag">Realizacje</div>
-      <h2>Systemy w praktyce</h2>
+      <h2>Od problemu biznesowego do dedykowanego systemu</h2>
+      <p className="caseIntro">
+        Zaczynam od rozmowy z osobami, które będą korzystać z aplikacji.
+        Z pomocą AI szybciej przygotowuję prototyp, a potem wspólnie z zespołem
+        sprawdzam go w codziennych sytuacjach i dopracowuję szczegóły.
+      </p>
       <article className="project">
         <div>
-          <div className="tag">01 / System ważeń</div>
-          <h3>Od wagi na linii do ERP</h3>
+          <div className="tag">01 / Produkcja</div>
+          <h3>{wagTitle}</h3>
           <p>
-            DigiWag łączy ważenie, wydruk etykiet i przesyłanie danych do ERP.
-            Po optymalizacji czas wykonania zapytania w teście spadł z 3,35 s do
-            0,20 s. Wyniki wszystkich 284 porównanych ważeń były zgodne.
+            Operator waży produkt i drukuje etykietę na jednym stanowisku.
+            DigiWag łączy wagę, drukarkę i system ERP, dzięki czemu wynik trafia
+            do dokumentacji produkcji bez ręcznego przepisywania.
           </p>
+          <Solution title={wagTitle}>
+            <p>
+              Na jednej linii sposób ważenia może się różnić w zależności od produktu.
+              Na ekranie dotykowym operator wybiera asortyment, sprawdza masę
+              i zatwierdza ważenie. Gdy coś się nie zgadza, może zareagować
+              od razu przy stanowisku.
+            </p>
+            <ProjectPreview {...weighing}><Scale /></ProjectPreview>
+            <h4>Praca na stanowisku</h4>
+            <ul>
+              <li>Różne scenariusze ważenia dopasowane do przebiegu produkcji.</li>
+              <li>Wielojęzyczny interfejs dotykowy dla operatorów.</li>
+              <li>Odczyt wyniku z wagi i wydruk etykiety.</li>
+            </ul>
+            <h4>Kontrola przebiegu produkcji</h4>
+            <ul>
+              <li>Sprawdzanie poprawności danych i obsługa nietypowych sytuacji.</li>
+              <li>Zarządzanie transakcjami i wgląd w historię ważeń.</li>
+              <li>Automatyczne przekazywanie danych do ERP.</li>
+            </ul>
+          </Solution>
         </div>
-        <ProjectPreview
-          name="DigiWag"
-          alt="Stanowisko DigiWag z masą netto, tarą i wyborem asortymentu"
-        >
-          <Scale />
-        </ProjectPreview>
+        <ProjectPreview {...weighing}><Scale /></ProjectPreview>
       </article>
       <article className="project">
         <div>
           <div className="tag">02 / Opakowania</div>
-          <h3>Dokumentacja PPWR</h3>
+          <h3>{ppwrTitle}</h3>
           <p>
-            Zespół widzi, które warianty pakowania wymagają uzupełnienia. Zmiana
-            składu cofa zatwierdzenie, a gotową deklarację można wydrukować po
-            polsku lub angielsku.
+            Ten sam produkt może być pakowany inaczej dla każdego odbiorcy.
+            System porządkuje te warianty, oblicza zużycie materiałów i pomaga
+            przygotować dokumentację na potrzeby unijnego rozporządzenia PPWR.
           </p>
+          <Solution title={ppwrTitle}>
+            <p>
+              Gdy odbiorca zmienia wymagania dotyczące opakowania, zespół
+              sprawdza, jak wpłynie to na zużycie materiałów. Widzi też,
+              których danych brakuje do przygotowania deklaracji.
+            </p>
+            <ProjectPreview {...packaging}><Packaging /></ProjectPreview>
+            <h4>Opakowania i materiały</h4>
+            <ul>
+              <li>Połączenie z firmowym systemem ERP.</li>
+              <li>Osobne warianty pakowania dla produktów i kontrahentów.</li>
+              <li>Lista elementów każdego opakowania i ich skład materiałowy.</li>
+              <li>Obliczanie zużycia poszczególnych materiałów.</li>
+            </ul>
+            <h4>Przygotowanie dokumentacji</h4>
+            <ul>
+              <li>Wskazywanie braków i wariantów wymagających ponownego sprawdzenia.</li>
+              <li>Generowanie deklaracji po polsku i angielsku.</li>
+              <li>Zarządzanie użytkownikami i ich uprawnieniami.</li>
+            </ul>
+          </Solution>
         </div>
-        <ProjectPreview
-          name="PPWR"
-          alt="Widok PPWR z listą indeksów, odbiorcami i zatwierdzeniem opakowania"
-        >
-          <Packaging />
-        </ProjectPreview>
+        <ProjectPreview {...packaging}><Packaging /></ProjectPreview>
       </article>
       <div className="more">
         <article>
           <div className="tag">03 / E-commerce</div>
           <h3>80% mniej pracy ręcznej</h3>
-          <p>
-            W ciągu dwóch tygodni połączyłem sklep z ERP. System automatycznie
-            importuje zamówienia i sprawdza poprawność danych.
-          </p>
+          <p>Połączenie sklepu z ERP ograniczyło ręczną pracę przy obsłudze zamówień.</p>
+          <Solution title="Obsługa zamówień ze sklepu internetowego">
+            <p>Pracownicy przepisywali zamówienia ze sklepu do systemu firmowego. W ciągu dwóch tygodni połączyłem sklep z ERP.</p>
+            <h4>Co zmieniło się w pracy zespołu?</h4>
+            <p>Zamówienia trafiają do ERP automatycznie. System sprawdza poprawność danych, a pracownicy mogą skupić się na zamówieniach wymagających ich uwagi.</p>
+          </Solution>
         </article>
         <article>
           <div className="tag">04 / Raportowanie</div>
           <h3>Produkcja w czasie rzeczywistym</h3>
-          <p>
-            Zespół widzi dane z MS SQL i Oracle na jednym ekranie. System
-            rozsyła raporty w formatach PDF i Excel.
-          </p>
+          <p>Zespół śledzi przebieg produkcji na jednym ekranie i otrzymuje gotowe raporty.</p>
+          <Solution title="Produkcja w czasie rzeczywistym">
+            <p>Żeby ocenić sytuację na produkcji, trzeba było zestawiać informacje z różnych systemów. Teraz zespół widzi aktualne dane obok siebie.</p>
+            <h4>Jak zespół korzysta z raportów?</h4>
+            <p>Pracownicy mogą na bieżąco sprawdzać wyniki na ekranie. System rozsyła też gotowe zestawienia do wydruku lub dalszej pracy w arkuszu.</p>
+          </Solution>
         </article>
       </div>
     </section>
